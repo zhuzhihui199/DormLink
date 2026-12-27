@@ -2,7 +2,7 @@
 
 鸿蒙高级应用开发工程师认证 · 期末大作业（主题三：联动实验室）
 作者：朱智慧　学号：20230313150　班级：23物联 1/2（物联网工程（华为班））
-开发环境：DevEco Studio 5.0.1.29 Release / HarmonyOS SDK 5.0.5(API 17) / ArkTS / ArkUI
+开发环境：DevEco Studio 5.0.13.230 Release / HarmonyOS SDK 5.0.5(API 17) / ArkTS / ArkUI
 
 ## 一、项目简介
 
@@ -50,40 +50,39 @@ DormLink
 
 - **RuleEngine.evaluate(rules, devices, env)**：过滤掉停用规则与非法规则（条件数为 0 或超过 3、无动作、动作设备 id 为空），
   逐条判定条件（条件之间为"与"关系），命中集合按优先级降序、优先级相同按规则 id 升序排序，随后逐条处理动作；
-    若动作指向的设备已被更高优先级的规则占用，则该动作标记 `conflict` 并丢弃，否则占用设备并分配执行序号 `order`。
-    - **RuleEngine.apply / toLogs**：只应用非冲突动作生成新的设备数组，并把全部计划项（含被覆盖项）转成日志。
-    - **Store.save / load**：整份状态序列化为 JSON 写入 Preferences（`dormlink_store`），读取时用 `revive` 逐字段重建类实例，
-      避免 JSON 解析后丢失 `statusText()` 等类方法；解析失败则回退默认设备与规则。
+  若动作指向的设备已被更高优先级的规则占用，则该动作标记 `conflict` 并丢弃，否则占用设备并分配执行序号 `order`。
+- **RuleEngine.apply / toLogs**：只应用非冲突动作生成新的设备数组，并把全部计划项（含被覆盖项）转成日志。
+- **Store.save / load**：整份状态序列化为 JSON 写入 Preferences（`dormlink_store`），读取时用 `revive` 逐字段重建类实例，
+  避免 JSON 解析后丢失 `statusText()` 等类方法；解析失败则回退默认设备与规则。
 
-      ## 五、运行方式
+## 五、运行方式
 
-      1. DevEco Studio 打开工程根目录，等待依赖同步完成；
-      2. 选择 HarmonyOS 模拟器（API 17，1260×2720）或真机，点击 Run；
-      3. 进入"环境设备"页拖动温度/光照滑块、切换人体开关，点"执行联动检查"观察设备联动与提示；
-      4. 在"规则"页新增/编辑/启停规则，在"场景"页一键演练，在"日志"页查看执行记录。
+1. DevEco Studio 打开工程根目录，等待依赖同步完成；
+2. 选择 HarmonyOS 模拟器（API 17，1260×2720）或真机，点击 Run；
+3. 进入"环境设备"页拖动温度/光照滑块、切换人体开关，点"执行联动检查"观察设备联动与提示；
+4. 在"规则"页新增/编辑/启停规则，在"场景"页一键演练，在"日志"页查看执行记录。
 
-      ## 六、单元测试
+## 六、单元测试
 
-      本地单元测试位于 `entry/src/test`，使用 Hypium 框架，执行 `hvigorw test`：
+本地单元测试位于 `entry/src/test`，使用 Hypium 框架，执行 `hvigorw test`：
 
-      ```
-      Tests run: 8, Failure: 0, Error: 0, Pass: 8, Ignore: 0
-      ```
+```
+Tests run: 8, Failure: 0, Error: 0, Pass: 8, Ignore: 0
+```
 
-      自写 7 条用例（其余 1 条为模板自带）：
+自写 7 条用例（其余 1 条为模板自带）：
 
-      | 用例 | 覆盖点 |
-      |---|---|
-      | normal_highTemperature_turnsOnAc | 高温命中空调制冷 |
-      | normal_twoConditions_lightOnlyWhenDarkAndPresent | 双条件规则须两条同时满足 |
-      | boundary_temperatureEqualsThreshold_triggers | 阈值边界：28℃ 时 ">=" 命中 |
-      | boundary_lightEquals200_notTriggered | 阈值边界：200lux 时 "<200" 不命中 |
-      | exception_invalidRules_areIgnored | 非法规则被跳过且不抛异常 |
-      | conflict_higherPriorityWins | 优先级冲突裁决 |
-      | order_followsPriorityDescending | 执行顺序按优先级降序 |
+| 用例 | 覆盖点 |
+|---|---|
+| normal_highTemperature_turnsOnAc | 高温命中空调制冷 |
+| normal_twoConditions_lightOnlyWhenDarkAndPresent | 双条件规则须两条同时满足 |
+| boundary_temperatureEqualsThreshold_triggers | 阈值边界：28℃ 时 ">=" 命中 |
+| boundary_lightEquals200_notTriggered | 阈值边界：200lux 时 "<200" 不命中 |
+| exception_invalidRules_areIgnored | 非法规则被跳过且不抛异常 |
+| conflict_higherPriorityWins | 优先级冲突裁决 |
+| order_followsPriorityDescending | 执行顺序按优先级降序 |
 
-      ## 七、说明
+## 七、说明
 
-      本仓库仅包含源码与必要配置文件，不含 `oh_modules`、`build`、`.hvigor` 等编译产物与本地截图，
-      拉取后在 DevEco Studio 中同步依赖即可编译运行。
-      
+本仓库包含源码、工程配置文件，以及 `docs/screenshots` 下的 8 张模拟器运行截图；
+不包含 `oh_modules`、`build`、`.hvigor` 等编译产物，拉取后在 DevEco Studio 中同步依赖即可编译运行。
